@@ -2,6 +2,7 @@
 // Public, curated changelog. Prepend an entry for every intentional main-branch commit.
 // Keep dates in America/Toronto (YYYY-MM-DD); use concise, non-sensitive wording.
 const NexusUpdates = [
+  {"id":"2026-12-20-portal-work-mode","date":"2026-12-20","area":"Nexus","summary":"Added a browser-local Work toggle that focuses the shared portal on TechDesk, hides unrelated navigation and restores the full portal when switched off.","href":"techdesk/index.html"},
   {"id":"2026-12-20-techdesk-oobe-simulator","date":"2026-12-20","area":"TechDesk","summary":"Added a separate Windows 11 OOBE training simulator for new-PC setup, backup restoration, organization accounts and network troubleshooting.","href":"techdesk/index.html"},
   {"id":"2026-12-20-techdesk-hp-deskjet-4152e","date":"2026-12-20","area":"TechDesk","summary":"Added an expandable printer model directory with HP DeskJet 4152e wireless setup, control-panel schematics and official model-specific resources.","href":"techdesk/index.html"},
   {"id":"2026-12-20-techdesk-response-card-labels","date":"2026-12-20","area":"TechDesk","summary":"Removed redundant category labels from Quick Responses cards while keeping sidebar category filters.","href":"techdesk/index.html"},

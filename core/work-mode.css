@@ -1,0 +1,14 @@
+/* Browser-local Work mode: isolate TechDesk presentation, not authorization. */
+.portal-header .portal-inner{position:relative}
+.portal-header .nexus-work-toggle{position:absolute;top:12px;right:var(--nexus-page-header-gutter,var(--nexus-gutter-wide,clamp(14px,4vw,46px)));display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:5px 10px;background:var(--nexus-color-panel);color:var(--nexus-color-text,#eef3fc);border:1px solid var(--nexus-color-border,#29374b);border-radius:var(--nexus-radius-8,8px);font:650 12px/1.35 var(--nexus-font-system);cursor:pointer}
+.nexus-work-indicator{display:block;width:9px;height:9px;border:1px solid var(--nexus-color-muted,#a6b4ca);border-radius:50%;background:transparent;flex:none}
+.portal-header .nexus-work-toggle[aria-pressed=true]{border-color:var(--nexus-color-accent,#9ce9d4);color:var(--nexus-color-accent,#9ce9d4)}
+.nexus-work-toggle[aria-pressed=true] .nexus-work-indicator{background:var(--nexus-color-accent,#9ce9d4);border-color:var(--nexus-color-accent,#9ce9d4)}
+.nexus-work-toggle:focus-visible{outline:2px solid var(--nexus-color-accent,#9ce9d4);outline-offset:3px}
+html[data-nexus-work-mode] .portal-header .portal-nav,html[data-nexus-work-mode] .portal-subnav,html[data-nexus-work-mode] .studio-tabs,html[data-nexus-work-mode] .news-subnav{display:none!important}
+html[data-nexus-work-mode] .portal-header .portal-inner{padding-bottom:12px}
+html[data-nexus-work-mode] .portal-header .portal-brand{letter-spacing:.035em}
+html[data-nexus-work-away] body > :not(.portal-header):not(.nexus-work-message):not(script):not(style){display:none!important}
+.nexus-work-message{max-width:680px;margin:32px auto;padding:16px;text-align:center;color:var(--nexus-color-text,#eef3fc);font:14px/1.5 var(--nexus-font-system)}
+@media(max-width:800px){.portal-header .nexus-work-toggle{top:7px;right:12px;min-height:29px;padding:4px 9px}html[data-nexus-work-mode] .portal-header .portal-inner{padding-bottom:7px}}
+@media print{.nexus-work-toggle,.nexus-work-message{display:none!important}}

@@ -14,7 +14,7 @@ const nested={
  'core-roadmap':{canonical:'home/roadmap/index.html'}
 };
 const assets=['nexus-icon.svg','portal-header.css','core/settings.js','core/appearance.js','core/performance.js',
- 'core/design-tokens.css','core/themes.css','core/navigation-path.css','core/navigation-path.js','nexus-dashboard.js','nexus-history.js'];
+ 'core/design-tokens.css','core/themes.css','core/navigation-path.css','core/navigation-path.js','core/work-mode.js','core/work-mode.css','nexus-dashboard.js','nexus-history.js'];
 
 function createFixture(){
  const directory=fs.mkdtempSync(path.join(os.tmpdir(),'nexus-org03-'));
