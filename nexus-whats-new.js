@@ -2,6 +2,7 @@
 // Public, curated changelog. Prepend an entry for every intentional main-branch commit.
 // Keep dates in America/Toronto (YYYY-MM-DD); use concise, non-sensitive wording.
 const NexusUpdates = [
+  {"id":"2026-12-20-techdesk-quick-responses","date":"2026-12-20","area":"TechDesk","summary":"Added Quick Responses before Commands, with editable customer message templates, one-click copying, favourites, search, reorder and local backup/restore.","href":"techdesk/index.html"},
   {"id":"2026-12-17-spawn-detective-plan-expanded","date":"2026-12-17","area":"Arcade","summary":"Doubled Blackwater: Case Files Major Plan 1 to 36 copyable phases, adding everyday activities, public reports, neighborhood interiors, vehicle travel, laboratory work and varied cases.","href":"arcade.html"},
   {"id":"2026-12-17-spawn-detective-plan","date":"2026-12-17","area":"Arcade","summary":"Added the Spawn Co platform and Blackwater: Case Files development card with an immersive detective simulator expansion plan.","href":"arcade.html"},
   {"id":"2026-12-17-development-prototype-removal","date":"2026-12-17","area":"Arcade","summary":"Removed an experimental development prototype and its dedicated launcher integration.","href":"arcade.html"},
