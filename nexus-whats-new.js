@@ -2,6 +2,7 @@
 // Public, curated changelog. Prepend an entry for every intentional main-branch commit.
 // Keep dates in America/Toronto (YYYY-MM-DD); use concise, non-sensitive wording.
 const NexusUpdates = [
+  {"id":"2026-12-20-techdesk-hp-deskjet-4152e","date":"2026-12-20","area":"TechDesk","summary":"Added an expandable printer model directory with HP DeskJet 4152e wireless setup, control-panel schematics and official model-specific resources.","href":"techdesk/index.html"},
   {"id":"2026-12-20-techdesk-response-card-labels","date":"2026-12-20","area":"TechDesk","summary":"Removed redundant category labels from Quick Responses cards while keeping sidebar category filters.","href":"techdesk/index.html"},
   {"id":"2026-12-20-techdesk-response-preview","date":"2026-12-20","area":"TechDesk","summary":"Made Quick Responses message previews more compact, with smaller text and four visible lines before truncation.","href":"techdesk/index.html"},
   {"id":"2026-12-20-techdesk-quick-responses","date":"2026-12-20","area":"TechDesk","summary":"Added Quick Responses before Commands, with editable customer message templates, one-click copying, favourites, search, reorder and local backup/restore.","href":"techdesk/index.html"},

@@ -5,9 +5,10 @@
  const form=$('codex-form'),catForm=$('codex-category-form'),view=$('codex-view'),message=$('codex-message'),list=$('codex-list'),f=form.elements;
  const labels={symptoms:'Issue / symptoms',causes:'Possible causes',steps:'Fix / troubleshooting steps',alternatives:'Alternative solutions',observations:'Personal observations',commands:'Commands (reference only)'},status={untested:'Untested',tested:'Personally tested',review:'Needs review'},kind={fix:'Fix','known-issue':'Known issue',reference:'Reference'};
  const e=(tag,text,cls)=>U.element(tag,text,cls),btn=(text,action)=>U.button(text,action),now=()=>new Date().toISOString(),uuid=p=>p+'-'+(globalThis.crypto?.randomUUID?.()??Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
- let store,state,selected=null,editing=null,dirty=false,busy=false,categoryId='',workspace='articles';
+ let store,state,selected=null,editing=null,dirty=false,busy=false,categoryId='',workspace='articles',deviceId=null;
  const commandPanel=globalThis.TechDeskCommandUI.connect($('command-layout'),{ui:U,icons:I,notice,document,window});
  const responsePanel=globalThis.TechDeskResponseUI.connect($('response-layout'),{ui:U,icons:I,document,window});
+ const D=globalThis.TechDeskDeviceModels,devicePanel=globalThis.TechDeskDeviceUI.connect($('codex-device-models'),{ui:U,model:D,onSelect:selectDevice,document});
  const guidePanel=globalThis.TechDeskGuideUI.connect($('codex-visual-guides'),{model:M,guides:globalThis.TechDeskGuides,ui:U,icons:I,document});
  const header=document.querySelector('.portal-header'),shell=document.querySelector('.tech-shell');
  const updateHeader=()=>shell.style.setProperty('--tech-header-height',Math.ceil(header.getBoundingClientRect().height)+'px');updateHeader();if(window.ResizeObserver)new ResizeObserver(updateHeader).observe(header);else window.addEventListener('resize',updateHeader,{passive:true});
@@ -19,10 +20,10 @@
  function syncCategoryEditor(){const c=state.categories.find(c=>c.id===$('codex-category-edit').value);catForm.elements.name.value=c?.name??'';fill(catForm.elements.parentId,'Main category (no parent)',c?M.descendants(state,c.id):new Set());catForm.elements.parentId.value=c?(c.parentId??''):categoryId;if(![...catForm.elements.parentId.options].some(o=>o.value===catForm.elements.parentId.value))catForm.elements.parentId.value=''}
  function renderNavigation(focusId=null,focusGroup=''){
   const bar=$('codex-main-categories'),tree=$('codex-tree'),root=M.categoryPath(state,categoryId)[0]?.id??'';
-  const make=(c,group,active)=>{const b=btn(c.name,()=>{const next=c.id==='@commands'?'commands':c.id==='@responses'?'responses':'articles';if(next!==workspace){if(workspace==='commands'?!commandPanel.hide():workspace==='responses'?!responsePanel.hide():!leave())return;workspace=next;$('codex-layout').hidden=next!=='articles';$('codex-new').textContent=next==='commands'?'+ New command':next==='responses'?'+ New response':'+ New article';$('codex-new').title=next==='commands'?'Add a personal command':next==='responses'?'Add a customer response':'New article';$('codex-export').title=next==='commands'?'Export personal commands and favourites':next==='responses'?'Export response library':'Export article library';if(next==='commands')commandPanel.show();else if(next==='responses')responsePanel.show();else renderView()}if(next!=='articles'){renderNavigation(c.id,'main');return}categoryId=c.id;if(editing===null&&selected&&categoryId&&!M.descendants(state,categoryId).has(state.articles.find(a=>a.id===selected)?.categoryId)){selected=null;renderView()}renderNavigation(c.id,group);renderList()});b.dataset.categoryId=c.id;b.setAttribute('aria-pressed',String(active));b.className='codex-category-button';b.title=c.name;b.replaceChildren(I.create(document,c.id,M.categoryPath(state,c.id)),e('span',c.name,'codex-category-label'));return b};
+  const make=(c,group,active)=>{const b=btn(c.name,()=>{const next=c.id==='@commands'?'commands':c.id==='@responses'?'responses':'articles';if(next!==workspace){if(workspace==='commands'?!commandPanel.hide():workspace==='responses'?!responsePanel.hide():!leave())return;workspace=next;$('codex-layout').hidden=next!=='articles';$('codex-new').textContent=next==='commands'?'+ New command':next==='responses'?'+ New response':'+ New article';$('codex-new').title=next==='commands'?'Add a personal command':next==='responses'?'Add a customer response':'New article';$('codex-export').title=next==='commands'?'Export personal commands and favourites':next==='responses'?'Export response library':'Export article library';if(next==='commands')commandPanel.show();else if(next==='responses')responsePanel.show();else renderView()}if(next!=='articles'){renderNavigation(c.id,'main');return}deviceId=null;categoryId=c.id;if(editing===null&&selected&&categoryId&&!M.descendants(state,categoryId).has(state.articles.find(a=>a.id===selected)?.categoryId)){selected=null;renderView()}renderNavigation(c.id,group);renderList()});b.dataset.categoryId=c.id;b.setAttribute('aria-pressed',String(active));b.className='codex-category-button';b.title=c.name;b.replaceChildren(I.create(document,c.id,M.categoryPath(state,c.id)),e('span',c.name,'codex-category-label'));return b};
   bar.replaceChildren(make({id:'',name:'All'},'main',workspace==='articles'&&!root),make({id:'@responses',name:'Quick Responses'},'main',workspace==='responses'),make({id:'@commands',name:'Commands'},'main',workspace==='commands'),...M.children(state).sort((a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'})).map(c=>make(c,'main',workspace==='articles'&&c.id===root)));
   tree.replaceChildren();const rows=root?M.categoryTree(state,root):[];
-  for(const c of rows){const b=make(c,'tree',categoryId===c.id);b.style.setProperty('--codex-depth',String(Math.min(c.depth??0,5)));tree.append(b)}
+  for(const c of rows){const b=make(c,'tree',categoryId===c.id&&!deviceId);b.style.setProperty('--codex-depth',String(Math.min(c.depth??0,5)));tree.append(b);for(const device of D.forManufacturer(c.id)){const node=btn(device.name,()=>selectDevice(device.id));node.dataset.categoryId=device.id;node.className='codex-category-button';node.title=device.name;node.setAttribute('aria-pressed',String(deviceId===device.id));node.style.setProperty('--codex-depth',String(Math.min((c.depth??0)+1,5)));node.replaceChildren(I.create(document,'printer-setup'),e('span',device.name,'codex-category-label'));tree.append(node)}}
   if(!rows.length)tree.append(e('p',root?'No subcategories yet.':'Choose a main category above to browse its subcategories.','codex-tree-hint'));
   if(focusId!==null){const panel=focusGroup==='main'?bar:tree;[...panel.querySelectorAll('button')].find(b=>b.dataset.categoryId===focusId)?.focus({preventScroll:true})}
  }
@@ -34,7 +35,10 @@
   for(const item of links){const a=e('a');a.href=M.safeLink(item.url);a.target='_blank';a.rel='noopener noreferrer';if(item.note)a.title=item.note;a.append(I.create(document,'printer-setup'),e('span',item.name+' drivers & support'),e('span','↗','codex-resource-external'));row.append(a)}
   panel.append(heading,row,e('p','Choose the exact printer model and operating system on the manufacturer’s site. Opens in a new tab.'));
  }
+ function selectDevice(id){const device=D.find(id);if(id&&!device)return;if(!leave())return;deviceId=id;selected=null;if(device)categoryId=device.manufacturerId;$('codex-query').value='';renderNavigation(id??categoryId,'tree');renderView();renderList()}
  function renderList(){
+  if(deviceId){$('codex-results-heading').hidden=true;$('codex-category-resources').hidden=true;$('codex-visual-guides').hidden=true;list.hidden=true;view.hidden=true;devicePanel.render(M.categoryPath(state,categoryId),'',deviceId);$('codex-new').title='New generic article in '+catName(categoryId);return}
+  $('codex-results-heading').hidden=false;list.hidden=false;view.hidden=editing!==null;devicePanel.render(M.categoryPath(state,categoryId),$('codex-query').value,null);
   const name=categoryId?catName(categoryId):'';
   $('codex-new').title=name?'New article in '+name:'New article — choose a category';
   renderResources();
@@ -49,7 +53,7 @@
   table.append(head,body);list.append(table);
  }
  function openArticle(id){if(!leave())return;selected=id;renderList();renderView();view.scrollIntoView({block:'start'})}
- function resetFilters(archived){for(const id of ['codex-query','codex-status','codex-kind'])$(id).value='';$('codex-archived').checked=archived;categoryId='';renderNavigation()}
+ function resetFilters(archived){deviceId=null;for(const id of ['codex-query','codex-status','codex-kind'])$(id).value='';$('codex-archived').checked=archived;categoryId='';renderNavigation()}
  function renderView(){
   view.replaceChildren();const a=state.articles.find(x=>x.id===selected);
   if(!a){view.append(e('h3','Select an article'),e('p','Choose an entry or create your own. The starter article is an untested example.'));return}
@@ -63,7 +67,7 @@
   view.append(e('p','Created '+new Date(a.createdAt).toLocaleDateString()+' · Updated '+new Date(a.updatedAt).toLocaleDateString(),'codex-meta'));
  }
  function startEditor(a){
-  if(!leave())return;editing=a?.id??uuid('article');form.reset();refreshCategories();$('codex-editor-title').textContent=a?'Edit article':categoryId?'New article · '+catName(categoryId):'New article';
+  if(!leave())return;if(deviceId){deviceId=null;renderNavigation();renderList()}editing=a?.id??uuid('article');form.reset();refreshCategories();$('codex-editor-title').textContent=a?'Edit article':categoryId?'New article · '+catName(categoryId):'New article';
   if(a)for(const key of ['title','categoryId','status','kind',...M.fields])f[key].value=a[key];
   if(!a)f.categoryId.value=M.newArticleCategory(state,categoryId);
   f.tags.value=a?.tags.join(', ')??'';f.links.value=a?.links.join('\n')??'';f.relatedIds.replaceChildren();
@@ -82,7 +86,7 @@
  });
  $('codex-cancel').addEventListener('click',()=>{if(leave())renderView()});$('codex-new').addEventListener('click',()=>workspace==='commands'?commandPanel.newCommand():workspace==='responses'?responsePanel.newResponse():startEditor(null));
  $('codex-export').addEventListener('click',()=>{try{const url=URL.createObjectURL(new Blob([workspace==='commands'?commandPanel.export():workspace==='responses'?responsePanel.export():store.export()],{type:'application/json'})),a=e('a');a.href=url;a.download=(workspace==='commands'?'techdesk-commands-':workspace==='responses'?'techdesk-responses-':'techdesk-codex-')+now().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);notice('Export requested. Keep the file secure.')}catch(err){notice('Export failed: '+err.message,true)}});
- for(const id of ['codex-query','codex-status','codex-kind','codex-archived'])$(id).addEventListener(id==='codex-query'?'input':'change',renderList);
+ for(const id of ['codex-query','codex-status','codex-kind','codex-archived'])$(id).addEventListener(id==='codex-query'?'input':'change',()=>{if(deviceId){deviceId=null;renderNavigation();renderView()}renderList()});
  $('codex-category-edit').addEventListener('change',syncCategoryEditor);
  catForm.addEventListener('submit',ev=>{ev.preventDefault();if(busy)return;try{const id=$('codex-category-edit').value||uuid('category');if(!persist(M.saveCategory(state,id,catForm.elements.name.value,catForm.elements.parentId.value)))return;refreshCategories();$('codex-category-edit').value=id;syncCategoryEditor();renderList();if(editing===null)renderView();notice('Category saved.')}catch(err){notice(err.message,true)}});
  window.addEventListener('beforeunload',ev=>{if(dirty){ev.preventDefault();ev.returnValue=''}});window.addEventListener('storage',ev=>{if(ev.key===S.KEY)notice('Library changed in another tab. Reload before saving.',true)});

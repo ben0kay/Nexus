@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 190" role="img" aria-labelledby="title desc">
+<title id="title">DeskJet 4100e series controls</title><desc id="desc">Simplified control diagram in documented order. Cancel and Wireless are highlighted and should be pressed together.</desc>
+<rect width="680" height="190" rx="12" fill="#edf2f7"/>
+<rect x="15" y="43" width="650" height="91" rx="13" fill="#fdfefe" stroke="#75899c" stroke-width="2"/>
+<g fill="#d6ecff" stroke="#1864ab" stroke-width="3"><circle cx="48" cy="88" r="25"/><circle cx="257" cy="88" r="25"/></g>
+<g fill="none" stroke="#344c62" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M40 80l16 16m0-16L40 96" stroke="#9a3044"/><path d="M110 77h16v19h-16zm0 14l8-9 8 9"/><circle cx="188" cy="88" r="14"/><path d="M188 87v8m0-14v1"/>
+<path d="M244 82q13-12 26 0m-22 5q9-7 18 0m-14 5q5-4 10 0"/><circle cx="257" cy="97" r="1" fill="#1864ab" stroke="#1864ab"/>
+<rect x="302" y="65" width="68" height="45" rx="4" fill="#d8e3dc"/><path d="M313 100h45m-10-5v-7m-7 7v-12m-7 12v-17" stroke="#50625a"/>
+<rect x="393" y="76" width="17" height="24" rx="3"/><path d="M397 81h9m-9 14h9"/>
+<circle cx="469" cy="88" r="16" stroke="#9b5dd8"/><rect x="462" y="81" width="11" height="14" rx="1"/><circle cx="539" cy="88" r="16"/><rect x="532" y="81" width="11" height="14" rx="1"/><path d="M616 78a13 13 0 1 1-12 0m6-6v16"/>
+</g>
+<circle cx="277" cy="69" r="4" fill="#1684eb"/><g fill="#155b91" stroke="#155b91" stroke-width="2"><path d="M48 61V26H257V61" fill="none"/><path d="M43 55l5 6 5-6m199 0 5 6 5-6" fill="none"/></g>
+<g font-family="system-ui,sans-serif" text-anchor="middle" font-size="12" font-weight="600" fill="#233b50">
+<text x="152" y="19" fill="#155b91" font-size="14">Hold Cancel + Wireless together</text>
+<text x="48" y="154">Cancel</text><text x="118" y="154">Resume</text><text x="188" y="154">Info</text><text x="257" y="154">Wireless</text><text x="336" y="154">LCD</text><text x="402" y="154">Ink alert</text><text x="469" y="154">Colour</text><text x="539" y="154">Black</text><text x="610" y="154">Power</text>
+<text x="340" y="177" fill="#526579" font-weight="400">Schematic button order · refer to HP manual for exact appearance</text></g>
+</svg>

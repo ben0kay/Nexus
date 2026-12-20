@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img" aria-labelledby="title desc">
+<title id="title">HP DeskJet 4152e printer schematic</title><desc id="desc">Illustration of printer parts, not to scale. Rear paper input, automatic document feeder, scanner lid, controls, cartridge access door and front output tray.</desc>
+<rect width="680" height="310" rx="12" fill="#edf2f7"/>
+<g stroke="#46576a" stroke-width="2" stroke-linejoin="round">
+<path d="M155 98L170 30H355L370 98Z" fill="#b8c6d5"/><path d="M182 86L191 39H327L337 86" fill="#fff"/>
+<path d="M114 121L154 79H477L536 121Z" fill="#d5e0eb"/>
+<path d="M170 86L204 53H406L448 86L438 100H172Z" fill="#f9fbfd"/>
+<path d="M208 65H391L408 81H196Z" fill="#b8c6d5"/>
+<rect x="112" y="120" width="425" height="126" rx="13" fill="#f9fbfd"/>
+<path d="M121 142H528" fill="none"/>
+<rect x="169" y="159" width="310" height="53" rx="5" fill="#dae4ee"/>
+<rect x="187" y="176" width="274" height="38" rx="3" fill="#617386"/>
+<path d="M180 211H470L505 274H145Z" fill="#aabacd"/><path d="M216 221H434L455 251H196Z" fill="#fff"/>
+<path d="M405 104H485L504 119H407Z" fill="#7393b3"/>
+<circle cx="421" cy="111" r="3" fill="#f8fafc"/><circle cx="435" cy="111" r="3" fill="#f8fafc"/><circle cx="449" cy="111" r="3" fill="#f8fafc"/>
+</g>
+<g fill="none" stroke="#155b91" stroke-width="2"><path d="M158 32H108V23H32"/><path d="M217 62H123V65H32"/><path d="M156 117H85V119H32"/><path d="M465 111H565V85H648"/><path d="M479 170H558V167H650"/><path d="M493 264H554V263H650"/></g>
+<g font-family="system-ui,sans-serif" font-size="13" fill="#163651" font-weight="600"><text x="20" y="16">Rear paper input</text><text x="20" y="58">Document feeder</text><text x="20" y="111">Scanner lid</text><text x="655" y="77" text-anchor="end">Top controls</text><text x="655" y="159" text-anchor="end">Cartridge door</text><text x="655" y="254" text-anchor="end">Output tray</text></g>
+<text x="340" y="298" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#526579">Parts overview · simplified illustration, not to scale</text>
+</svg>
