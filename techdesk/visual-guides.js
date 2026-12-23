@@ -36,7 +36,31 @@
   ],
   references:[{label:'Microsoft — Windows Recovery Environment',url:'https://support.microsoft.com/en-us/windows/experience/backup-recovery/windows-recovery-environment'},{label:'Microsoft — Reset your PC',url:'https://support.microsoft.com/en-us/windows/experience/backup-recovery/reset-your-pc'},{label:'Microsoft — Recovery options in Windows',url:'https://support.microsoft.com/en-us/windows/experience/backup-recovery/recovery-options-in-windows'}]
  };
- const guides=[guide];
+ const android={
+  id:'android-safe-mode',categoryId:'android',fallbackCategoryId:'mobile',title:'Boot into Safe Mode — Android',subtitle:'Android · Persistent pop-ups, adware and unwanted apps',
+  keywords:'safe mode android samsung galaxy google pixel popups pop-ups pop ups ads advertisements adware malware virus unwanted apps uninstall remove app overlay',
+  intro:'When persistent ads or pop-ups prevent normal navigation, Safe Mode temporarily disables downloaded apps. This helps isolate the cause and lets the customer access Settings. Safe Mode itself does not erase files.',
+  methodPrompt:'How can the customer access the power controls?',checklistLabel:'Before troubleshooting',gateReady:'Checks complete. Confirm the app and customer consent before uninstalling.',iconId:'android',
+  checklist:['If you are speaking on the affected phone, arrange a callback or use a second device; restarting may disconnect the call.','Identify the phone make and model; confirm the customer can unlock it after reboot.','Confirm the customer agrees to remove the identified app and understands its local app data may be lost.'],
+  methods:[
+   {id:'power-menu',label:'Power menu',detail:'Use when the customer can reach the power menu despite the pop-ups.',steps:[
+    {title:'Open the power menu',screen:{theme:'desktop',title:'Power controls',items:[['Samsung Galaxy','Side button + Volume Down, or Quick Settings power icon'],['Pixel 6 and newer','Power + Volume Up'],['Other devices','Press and hold Power if supported']],highlight:[0,1]},say:'Open the power menu. On recent Samsung phones, hold the Side and Volume Down buttons briefly; on recent Pixels, hold Power and Volume Up.',note:'The button combination varies by model. If the menu cannot be reached, use the powered-off method.'},
+    {title:'Request Safe Mode',screen:{title:'Power menu',items:[['Power off','Touch and hold this on-screen option'],['Restart','On supported Pixels, touching and holding Restart also works'],['Safe mode / Reboot to safe mode','Tap the confirmation']],highlight:[0,2]},say:'Touch and hold Power off until the Safe Mode prompt appears, then confirm it.',note:'If no prompt appears, verify the manufacturer instructions or try the powered-off method.'}
+   ]},
+   {id:'powered-off',label:'Powered-off / buttons',detail:'Use if pop-ups make normal navigation difficult. Supported on Galaxy and Pixel models; other Android models may differ.',steps:[
+    {title:'Power the phone off',screen:{theme:'boot',title:'Phone powered off',items:[['Power off','Shut the device down normally if possible'],['If unable to shut down','Check the exact model’s official restart instructions']],highlight:[0]},say:'Turn the phone completely off. Let me know when the screen goes black.',note:'Do not select Recovery, factory reset or wipe data. If normal shutdown is blocked, verify the manufacturer’s supported restart procedure.'},
+    {title:'Hold Volume Down during startup',screen:{theme:'boot',title:'Manufacturer logo / startup animation',items:[['Power','Press to turn the phone on'],['Volume Down','Hold as the logo or startup animation appears'],['Release','Once the lock or home screen appears']],highlight:[1]},say:'Turn it on. As the logo or startup animation appears, hold Volume Down until the phone has finished starting.',note:'On Galaxy hold Volume Down when the Samsung logo appears; on Pixel hold it when the startup animation begins.'}
+   ]}
+  ],
+  steps:[
+   {title:'Confirm Safe Mode',screen:{theme:'desktop',title:'Android home or lock screen',items:[['Safe mode','Look for the label near the bottom of the display'],['Downloaded apps','May appear greyed out or unavailable'],['Airplane mode','Check if mobile service or Wi-Fi is unavailable']],highlight:[0]},say:'Please look at the bottom of the screen. Does it say Safe mode? Are the unwanted adverts still appearing?',note:'If Safe Mode is missing, retry the correct method. Pixel may enable airplane mode; turn it off if connectivity is needed. If pop-ups persist in Safe Mode, investigate browser notifications or other sources instead of assuming a downloaded app is responsible.'},
+   {title:'Identify the offending app',screen:{theme:'desktop',title:'Settings → Apps',items:[['See all apps / App list','Review apps installed or updated around the time the problem started'],['Suspicious app','Check the name, install history and customer recognition'],['Uninstall','Only for a confirmed unwanted app']],highlight:[0,1]},say:'Open Settings, then Apps. Let us look for apps installed around when these pop-ups started.',note:'Check recent installations first. Do not remove unfamiliar system or work-managed apps merely because their names look unusual. If an app cannot be confidently identified, pause.'},
+   {title:'Remove the suspected app',screen:{theme:'desktop',title:'App info',items:[['App name','Verify this matches the suspected unwanted app'],['Uninstall','Confirm the removal prompt only after consent']],highlight:[1]},say:'If we have identified the unwanted app, select it, tap Uninstall and confirm.',note:'Remove one suspected app at a time, with consent. If Uninstall is disabled, check whether the device is managed or the app has admin privileges; use the manufacturer guidance rather than changing unrelated security settings.',gate:true},
+   {title:'Restart and retest',screen:{theme:'desktop',title:'Power menu',items:[['Restart','Return to normal mode'],['Check home screen and apps','Confirm the pop-ups have stopped'],['If ads return','Repeat isolation or investigate browser site notifications']],highlight:[0,1]},say:'Restart normally to exit Safe Mode. Once the phone is back on, check whether the pop-ups are gone.',note:'If the issue returns, repeat the process with the next suspected app or investigate browser notifications. Do not factory reset as a first step.'}
+  ],
+  references:[{label:'Samsung Canada — Galaxy Safe Mode',url:'https://www.samsung.com/ca/support/mobile-devices/safe-mode-on-your-galaxy-device/'},{label:'Google — Find problem apps using Safe Mode on Pixel',url:'https://support.google.com/pixelphone/answer/2852139'}]
+ };
+ const guides=[guide,android];
  function validate(g){
   if(!g.id||!g.categoryId||!g.title||!g.methods.length||!g.steps.length||!g.checklist.length)throw Error('Invalid guide');
   if(new Set(g.methods.map(m=>m.id)).size!==g.methods.length)throw Error('Duplicate entry method');
@@ -45,7 +69,7 @@
    if(s.choices&&new Set(s.choices.map(c=>c.id)).size!==s.choices.length)throw Error('Duplicate choice');
   }
   if(g.steps.filter(s=>s.gate).length!==1)throw Error('Expected confirmation gate');
-  for(const r of g.references)if(!/^https:\/\/support\.microsoft\.com\//.test(r.url))throw Error('Invalid reference');
+  for(const r of g.references)if(!/^https:\/\/(?:support\.microsoft\.com|support\.google\.com|www\.samsung\.com)\//.test(r.url))throw Error('Invalid reference');
   return g;
  }
  guides.forEach(validate);
