@@ -2,6 +2,7 @@
 // Public, curated changelog. Prepend an entry for every intentional main-branch commit.
 // Keep dates in America/Toronto (YYYY-MM-DD); use concise, non-sensitive wording.
 const NexusUpdates = [
+  {"id":"2026-12-24-techdesk-high-demand-greeting","date":"2026-12-24","area":"TechDesk","summary":"Added a high-demand initial greeting that acknowledges a slight delay and asks for time to review the service ticket.","href":"techdesk/index.html"},
   {"id":"2026-12-24-techdesk-l2-continuation","date":"2026-12-24","area":"TechDesk","summary":"Added a continuation greeting for taking over an existing customer case from another specialist, preserving existing quick responses.","href":"techdesk/index.html"},
   {"id":"2026-12-23-techdesk-canon-g7020","date":"2026-12-23","area":"TechDesk","summary":"Added the Canon PIXMA G7020 printer guide, including LAN report IPv4 lookup, AirPrint communication troubleshooting and Wi-Fi setup.","href":"techdesk/index.html"},
   {"id":"2026-12-23-techdesk-android-safe-mode","date":"2026-12-23","area":"TechDesk","summary":"Added an Android Safe Mode walkthrough for persistent pop-ups, including power-menu and button entry, unwanted-app removal and normal restart.","href":"techdesk/index.html"},
