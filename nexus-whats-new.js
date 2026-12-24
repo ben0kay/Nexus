@@ -2,6 +2,7 @@
 // Public, curated changelog. Prepend an entry for every intentional main-branch commit.
 // Keep dates in America/Toronto (YYYY-MM-DD); use concise, non-sensitive wording.
 const NexusUpdates = [
+  {"id":"2026-12-24-techdesk-l2-continuation","date":"2026-12-24","area":"TechDesk","summary":"Added a continuation greeting for taking over an existing customer case from another specialist, preserving existing quick responses.","href":"techdesk/index.html"},
   {"id":"2026-12-23-techdesk-canon-g7020","date":"2026-12-23","area":"TechDesk","summary":"Added the Canon PIXMA G7020 printer guide, including LAN report IPv4 lookup, AirPrint communication troubleshooting and Wi-Fi setup.","href":"techdesk/index.html"},
   {"id":"2026-12-23-techdesk-android-safe-mode","date":"2026-12-23","area":"TechDesk","summary":"Added an Android Safe Mode walkthrough for persistent pop-ups, including power-menu and button entry, unwanted-app removal and normal restart.","href":"techdesk/index.html"},
   {"id":"2026-12-20-portal-work-mode","date":"2026-12-20","area":"Nexus","summary":"Added a browser-local Work toggle that focuses the shared portal on TechDesk, hides unrelated navigation and restores the full portal when switched off.","href":"techdesk/index.html"},
