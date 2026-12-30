@@ -59,6 +59,10 @@
   for(const c of categories){const seen=new Set([c.id]);let p=c.parentId;while(p){if(seen.has(p)||!byId.has(p))fail('Invalid category parent or cycle');seen.add(p);p=byId.get(p).parentId}}
   const ids=new Set(articles.map(a=>a.id)),cats=new Set(categories.map(c=>c.id));
   if(!categories.length||articles.some(a=>!cats.has(a.categoryId)||a.relatedIds.some(r=>!ids.has(r))))fail('Unknown category or related article');
+  if(categories.length<200&&cats.has('software')&&!cats.has('norton')&&!categories.some(c=>c.parentId==='software'&&c.name.toLowerCase()==='norton')){
+   categories.push({id:'norton',name:'Norton',parentId:'software'});
+   cats.add('norton');
+  }
   // Add the built-in recovery topic to existing v2 libraries without replacing user categories.
   if(categories.length<200&&cats.has('windows')&&!cats.has('windows-recovery')&&!categories.some(c=>c.parentId==='windows'&&c.name.toLowerCase()==='recovery & reset'))categories.push({id:'windows-recovery',name:'Recovery & reset',parentId:'windows'});
   // Add missing built-ins without replacing user IDs or exceeding the category cap.

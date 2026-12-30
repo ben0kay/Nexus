@@ -23,5 +23,5 @@ assert.deepEqual(v3.state.recent,v2.recent);assert.equal(JSON.parse(data.get(M.K
 assert(M.filter(v3.state,{group:'Greetings',query:'high demand'}).some(x=>x.id==='high-demand-greeting'));
 v3.save(M.remove(v3.state,'high-demand-greeting'));assert.deepEqual(M.open(storage).state.records,v2.records);
 const html=fs.readFileSync(path.join(__dirname,'../techdesk/index.html'),'utf8'),ui=fs.readFileSync(path.join(__dirname,'../techdesk/codex-ui.js'),'utf8');
-assert(html.includes('id="response-layout"'));assert(html.indexOf('response-model.js?v=3')<html.indexOf('response-ui.js?v=2'));assert(html.indexOf('response-ui.js?v=2')<html.indexOf('codex-ui.js?v=11'));assert(ui.indexOf("make({id:'@responses'")<ui.indexOf("make({id:'@commands'"));assert.equal((html.match(/id="codex-new"/g)||[]).length,1);
+assert(html.includes('id="response-layout"'));assert(html.indexOf('response-model.js?v=3')<html.indexOf('response-ui.js?v=2'));assert(html.indexOf('response-ui.js?v=2')<html.indexOf('codex-ui.js?v=12'));assert(ui.indexOf("make({id:'@responses'")<ui.indexOf("make({id:'@commands'"));assert.equal((html.match(/id="codex-new"/g)||[]).length,1);
 console.log('TechDesk responses, search, editing, ordering, recent/favourite filters, backup, isolated storage and script order verified');

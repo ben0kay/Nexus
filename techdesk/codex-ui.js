@@ -45,17 +45,32 @@
   guidePanel.update(state,categoryId,$('codex-query').value,$('codex-archived').checked);
   const matches=M.filter(state,{query:$('codex-query').value,categoryId,status:$('codex-status').value,kind:$('codex-kind').value,archived:$('codex-archived').checked});
   list.replaceChildren();$('codex-results-heading').textContent=(categoryId?catName(categoryId):'All issues')+' · '+matches.length;
-  if(!matches.length){list.append(e('p','No matching articles. Add a new article to build this section.'));return}
+  const norton=state.categories.find(c=>c.parentId==='software'&&c.name.toLowerCase()==='norton');
+  const inNorton=norton&&categoryId===norton.id;
+  if(norton&&!inNorton&&$('codex-query').value.trim().toLowerCase()==='norton'){
+   list.append(btn('Software → Norton',()=>{
+    if(!leave())return;
+    resetFilters(false);categoryId=norton.id;selected=null;
+    renderNavigation();renderList();renderView();
+   }));
+  }
+  if(inNorton)list.append(btn('+ Add issue',()=>startEditor(null)));
+  if(!matches.length&&!inNorton){list.append(e('p','No matching articles. Add a new article to build this section.'));return}
   const table=e('table',undefined,'codex-table'),head=e('thead'),hr=e('tr'),body=e('tbody');
-  for(const name of ['Issue / symptoms','Fix / steps','References']){const th=e('th',name);th.scope='col';hr.append(th)}head.append(hr);
+  for(const name of ['Issue / symptoms','Fix / steps',inNorton?'Keywords / references':'References']){const th=e('th',name);th.scope='col';hr.append(th)}head.append(hr);
   const short=(s,max=200)=>s.length>max?s.slice(0,max).trimEnd()+'…':s;
-  for(const a of matches){const tr=e('tr'),issue=e('td'),fix=e('td'),refs=e('td'),b=btn(a.title,()=>openArticle(a.id));b.className='codex-item';b.setAttribute('aria-current',String(selected===a.id));issue.append(b,e('small',status[a.status]+' · '+kind[a.kind]),e('p',short(a.symptoms,150)||'—'));fix.append(e('p',short(a.steps)||'—'));if(a.links.length){const link=e('a','Open reference');link.href=M.safeLink(a.links[0]);link.target='_blank';link.rel='noopener noreferrer';refs.append(link);if(a.links.length>1)refs.append(e('small',' +'+(a.links.length-1)+' more'))}else refs.append(e('span','—'));tr.append(issue,fix,refs);body.append(tr)}
+  for(const a of matches){const tr=e('tr'),issue=e('td'),fix=e('td'),refs=e('td'),b=btn(a.title,()=>openArticle(a.id));b.className='codex-item';b.setAttribute('aria-current',String(selected===a.id));issue.append(b,e('small',status[a.status]+' · '+kind[a.kind]),e('p',short(a.symptoms,150)||'—'));fix.append(e('p',short(a.steps)||'—'));if(inNorton&&a.tags.length)refs.append(e('p',a.tags.join(', ')));if(a.links.length){const link=e('a','Open reference');link.href=M.safeLink(a.links[0]);link.target='_blank';link.rel='noopener noreferrer';refs.append(link);if(a.links.length>1)refs.append(e('small',' +'+(a.links.length-1)+' more'))}else if(!refs.childElementCount)refs.append(e('span','—'));tr.append(issue,fix,refs);body.append(tr)}
+  if(!matches.length){
+   const row=e('tr'),cell=e('td',state.articles.some(a=>a.categoryId===categoryId)?'No issues match these filters.':'Use Add issue to record a problem, a fix and optional tags.');
+   cell.colSpan=3;row.append(cell);body.append(row);
+  }
   table.append(head,body);list.append(table);
  }
  function openArticle(id){if(!leave())return;selected=id;renderList();renderView();view.scrollIntoView({block:'start'})}
  function resetFilters(archived){deviceId=null;for(const id of ['codex-query','codex-status','codex-kind'])$(id).value='';$('codex-archived').checked=archived;categoryId='';renderNavigation()}
  function renderView(){
   view.replaceChildren();const a=state.articles.find(x=>x.id===selected);
+  if(!a&&state.categories.some(c=>c.id===categoryId&&c.parentId==='software'&&c.name.toLowerCase()==='norton'))return;
   if(!a){view.append(e('h3','Select an article'),e('p','Choose an entry or create your own. The starter article is an untested example.'));return}
   view.append(e('h3',a.title),e('p',catName(a.categoryId)+' · '+kind[a.kind]+' · '+status[a.status]+(a.archived?' · Archived':''),'codex-meta'));
   const actions=e('div',undefined,'codex-actions');actions.append(btn('Edit',()=>startEditor(a)),btn(a.archived?'Restore':'Archive',()=>{try{if(!persist(M.archive(state,a.id,!a.archived,now())))return;resetFilters(!a.archived);renderList();renderView();notice(a.archived?'Article restored.':'Article archived.')}catch(err){notice(err.message,true)}}));view.append(actions);
