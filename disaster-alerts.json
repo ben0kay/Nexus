@@ -1,1 +1,1 @@
-{"ok":false,"generatedAt":"2026-12-31T21:02:24.854506+00:00","lastSuccess":"2026-12-31T14:29:05.696671+00:00","events":[],"error":"The read operation timed out","provider":"GDACS","intervalMinutes":15,"durationMs":25673}
+{"ok":true,"generatedAt":"2027-01-01T01:53:17.079224+00:00","lastSuccess":"2027-01-01T01:53:17.079242+00:00","events":[],"provider":"GDACS","intervalMinutes":15,"durationMs":2545}
